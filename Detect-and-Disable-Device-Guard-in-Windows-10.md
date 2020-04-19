@@ -17,10 +17,11 @@ Set every registry key values, including values in sub-keys, to zero.
 
 ## Remove Hyper-V
 Go to Control Panel->Programs and Features->Turn Windows features on or off. <br>
-Uncheck the `Hyper-V` and `Windows Hypervisor Platform` option.
+Uncheck the `Hyper-V`, `Virtual Machine Platform` and `Windows Hypervisor Platform` option.
 
 ## Reboot
 After you removed Hyper-V, you should notice a dialog box asking you to reboot. Reboot system by clicking proper button. <br>
+
 If Hyper-V was not installed, simply reboot the system in regular method. <br>
 Check Device Guard running status by PowerShell again.
 
