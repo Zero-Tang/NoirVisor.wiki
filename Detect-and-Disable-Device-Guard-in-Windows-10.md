@@ -18,7 +18,8 @@ You may also turn off VBS via Group Policy Editor.
 
 ## Remove Hyper-V
 Go to Control Panel->Programs and Features->Turn Windows features on or off. <br>
-Uncheck the `Hyper-V`, `Windows Subsystem for Linux`, `Virtual Machine Platform` and `Windows Hypervisor Platform` option.
+Uncheck the `Hyper-V`, `Windows Subsystem for Linux`, `Virtual Machine Platform` and `Windows Hypervisor Platform` option. <br>
+
 ![](http://tangptr.com/wp-content/uploads/2020/05/turnhv.jpg)
 ![](http://tangptr.com/wp-content/uploads/2020/05/turnhvp.jpg)
 
