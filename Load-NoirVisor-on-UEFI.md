@@ -13,7 +13,7 @@ Enter your firmware and change the boot priority so that NoirVisor is loaded pri
 Alternatively, you may load the NoirVisor regardless of boot sequence on boot menu. After NoirVisor loaded exit to firmware, you may load OS in default priority. <br>
 For virtual machines like VMware, you might have to manually add boot options for NoirVisor to the firmware.
 
-# VMware
+# VMware (USB Flash Stick Method)
 To load NoirVisor on VMware UEFI, you have to manually add your boot option for NoirVisor. Follow the steps to add boot option:
 1. Enter `Enter Setup`.
 2. Enter `Configure boot options`.
@@ -33,3 +33,45 @@ To load NoirVisor on VMware UEFI, you have to manually add your boot option for 
 
 ## Troubleshooting
 The common issue is that you fail to locate your USB flash stick when adding boot options. To resolve this problem, go to your VM settings and configure your USB Controller. If your USB flash stick is based on USB3.0 and you inserted it onto USB3.x slot, while USB Controller is configured to USB2.0, VMware won't load your USB Flash Stick.
+
+# Build NoirVisor into Virtual Disk Image
+This will require `mtools` in order to build a disk image in a batch method. Here is a pre-built version of mtools in Windows. Make sure you put the executables into directories listed `PATH`.
+[mtools-4.0.43-bin.zip](https://github.com/Zero-Tang/NoirVisor/files/12706542/mtools-4.0.43-bin.zip)
+Note, if you use Linux (or WSL), you may instead install it directly.
+```
+sudo apt install mtools
+```
+First, create a 2.88M disk image file:
+```
+fsutil file createNew disk.img 2949120
+```
+Or if you use Linux (or WSL):
+```
+dd if=/dev/zero of=disk.img bs=1k count=2880
+```
+Next, format it and create directories:
+```
+mformat -i disk.img -f 2880 ::
+mmd -i disk.img ::/EFI
+mmd -i disk.img ::/EFI/BOOT
+```
+Finally, copy the NoirVisor EFI executables:
+```
+mcopy -i disk.img bootx64.efi ::/EFI/BOOT
+mcopy -i disk.img NoirVisor.efi ::
+```
+The disk image for NoirVisor is now created. 
+
+## Run Virtual Disk Image in VMware
+You will need to add this disk image into VMware as a floppy disk. Choose `EFI Floppy` in order to boot NoirVisor.
+
+## Run Virtual Disk Image in QEMU+KVM
+Make sure you install OVMF in Linux.
+```
+sudo apt install ovmf
+```
+Use the following base command to start QEMU:
+```
+qemu-system-x86_64 -accel kvm -cpu host,svm=on,hypervisor=off -bios OVMF.fd -drive format=raw,file=disk.img
+```
+If your CPU is Intel, replace `svm=on` with `vmx=on`.
