@@ -75,3 +75,13 @@ Use the following base command to start QEMU:
 qemu-system-x86_64 -accel kvm -cpu host,svm=on,hypervisor=off -bios OVMF.fd -drive format=raw,file=disk.img
 ```
 If your CPU is Intel, replace `svm=on` with `vmx=on`.
+
+### If OVMF is absent
+Here attach the pre-built OVMF binaries.
+[ovmf.zip](https://github.com/user-attachments/files/21815836/ovmf.zip)
+
+Use the following command to start QEMU:
+```
+qemu-system-x86_64 -machine pc,accel=tcg -cpu max,hypervisor=off -drive if=pflash,format=raw,unit=0,readonly=on,file=ovmf-code.fd -drive if=pflash,format=raw,unit=1,readonly=on,file=ovmf-vars.fd -drive format=raw,file=disk.img
+```
+The above command launches QEMU in TCG.
