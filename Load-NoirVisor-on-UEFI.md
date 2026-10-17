@@ -85,3 +85,11 @@ Use the following command to start QEMU:
 qemu-system-x86_64 -machine pc,accel=tcg -cpu max,hypervisor=off -drive if=pflash,format=raw,unit=0,readonly=on,file=ovmf-code.fd -drive if=pflash,format=raw,unit=1,readonly=on,file=ovmf-vars.fd -drive format=raw,file=disk.img
 ```
 The above command launches QEMU in TCG.
+
+## Run in Bochs on Ubuntu
+The default Bochs in Ubuntu 26.04 distro is version 2.8, which is a bit old. Download [bochs_3.1-1_amd64.deb.gz](https://github.com/user-attachments/files/33604743/bochs_3.1-1_amd64.deb.gz) so that the latest stable version 3.1 can be installed into Ubuntu-26.04.
+```
+wget https://github.com/user-attachments/files/33604743/bochs_3.1-1_amd64.deb.gz
+gzip -d bochs_3.1-1_amd64.deb.gz
+sudo apt install -y ./bochs_3.1-1_amd64.deb
+```
