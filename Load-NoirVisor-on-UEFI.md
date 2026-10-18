@@ -93,3 +93,5 @@ wget https://github.com/user-attachments/files/33604743/bochs_3.1-1_amd64.deb.gz
 gzip -d bochs_3.1-1_amd64.deb.gz
 sudo apt install -y ./bochs_3.1-1_amd64.deb
 ```
+To automatically boot into NoirVisor, here attaches the pre-built OVMF binaries.
+[ovmf.zip](https://github.com/user-attachments/files/33619214/ovmf.zip)
